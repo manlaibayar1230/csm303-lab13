@@ -1,0 +1,30 @@
+# mutmut tests_ai2
+# pytest args: ['tests_ai2/']
+# total=107 killed=82 timeout=0 survived=25 no_tests=0 suspicious=0 skipped=0
+# mutation score = (killed+timeout)/total = 76.6%
+
+    calc.x_letter_grade__mutmut_6: survived
+    calc.x_gpa__mutmut_2: survived
+    calc.x_gpa__mutmut_3: survived
+    calc.x_gpa__mutmut_4: survived
+    calc.x_gpa__mutmut_5: survived
+    calc.x_scholarship__mutmut_9: survived
+    calc.x_scholarship__mutmut_10: survived
+    calc.x_scholarship__mutmut_11: survived
+    calc.x_scholarship__mutmut_12: survived
+    calc.x_total_score__mutmut_6: survived
+    calc.x_total_score__mutmut_7: survived
+    calc.x_total_score__mutmut_8: survived
+    calc.x_total_score__mutmut_9: survived
+    calc.x_total_score__mutmut_15: survived
+    calc.x_total_score__mutmut_16: survived
+    calc.x_total_score__mutmut_17: survived
+    calc.x_total_score__mutmut_18: survived
+    calc.x_total_score__mutmut_30: survived
+    calc.x_total_score__mutmut_31: survived
+    calc.x_total_score__mutmut_32: survived
+    calc.x_total_score__mutmut_33: survived
+    calc.x_total_score__mutmut_39: survived
+    calc.x_total_score__mutmut_40: survived
+    calc.x_total_score__mutmut_41: survived
+    calc.x_total_score__mutmut_42: survived

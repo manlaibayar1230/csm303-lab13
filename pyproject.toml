@@ -1,0 +1,4 @@
+[tool.mutmut]
+source_paths = ["calc.py"]
+also_copy = ["tests_ai1/"]
+pytest_add_cli_args_test_selection = ["tests_ai1/"]
