@@ -169,7 +169,7 @@ FAILED tests_hypothesis/test_properties.py::test_total_score_single_field_bound[
 (Claude агентуудад "код бүү ажиллуул, бусад файл бүү унш" гэсэн "сохор" нөхцөл нэмж өгсөн; ChatGPT-д
 "`import calc` ашиглан нэг файл болгон бүтнээр нь өг" гэж нэмсэн.)
 
-### AI 1 — Claude (Opus 5.5, Claude Code) → [`tests_ai1/`](tests_ai1/test_calc_ai.py)
+### AI 1 — Claude  → [`tests_ai1/`](tests_ai1/test_calc_ai.py)
 
 Лабын явцад нуугдсан алдаа аль хэдийн илэрсэн тул AI 1-ийн тестийг **шинэ, контекстгүй Claude агент**
 бичсэн: зөвхөн `calc.py`, дээрх prompt-ыг л харсан, бусад тест/README-г уншаагүй, код ажиллуулаагүй (нэг удаагийн "сохор" үүсгэлт).
