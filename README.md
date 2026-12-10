@@ -231,7 +231,7 @@ FAILED tests_hypothesis/test_properties.py::test_total_score_single_field_bound[
 одоогийн кодыг oracle болгож** (`lab=50` зөвшөөрөгдөнө) — Pynguin-ий regression assertion-тэй ижил алдаа
 гаргасан. Хэмжүүрийг хөөхөд AI спецификациас хазайж болдог тул давталт бүрийн тестийг хүн хянах ёстой.
 
-### Нэмэлт AI 3 — Claude Haiku 5.5 → [`tests_ai3_haiku/`](tests_ai3_haiku/test_calc_ai2.py)
+### Нэмэлт AI 3 — Claude Haiku 5.5 → [`tests_ai3_haiku/`](tests_ai3_haiku/test_calc_haiku.py)
 
 Анх AI 2 болгон ашигласан жижиг Claude загвар; ChatGPT-ээр сольсны дараа харьцуулалтад нэмэлтээр үлдээв.
 
