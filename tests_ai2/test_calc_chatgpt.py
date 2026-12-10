@@ -253,15 +253,9 @@ def test_gpa_to_scholarship_integration():
 # Mutation testing: lab boundary mutants
 # ==========================================
 
-@pytest.mark.parametrize(
-    "lab",
-    [49, 50],
-)
-def test_lab_score_50_is_accepted(lab):
-    # lab > 50 -> lab >= 50 мутантыг илрүүлнэ.
-    # 50 оноог зөвшөөрөх ёстой.
-    result = calc.total_score(0, lab, 0, 0, 0)
-    assert result == lab
+# ХАССАН (hallucination): ChatGPT `test_lab_score_50_is_accepted` (lab=49, 50 -> зөвшөөрөгдөнө)
+# гэж бичсэн. Энэ нь спецификацийн "лаб 0-40"-тэй зөрчилдөж, НУУЦ АЛДААГ зөв зан төлөв болгон
+# түгжих байсан, мөн доорх test_lab_score_50_boundary_rejects_mutant-тай шууд зөрчилддөг.
 
 
 def test_lab_score_51_is_rejected():
@@ -271,6 +265,7 @@ def test_lab_score_51_is_rejected():
         calc.total_score(0, 51, 0, 0, 0)
 
 
+@pytest.mark.xfail(strict=True, reason="НУУЦ АЛДАА: calc.py lab>50 шалгадаг, спец 0-40")
 def test_lab_score_50_boundary_rejects_mutant():
     # lab > 49 мутантыг илрүүлнэ.
     # Спецификацийн дагуу 50 нь зөвшөөрөгдөхгүй.

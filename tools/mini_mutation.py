@@ -105,4 +105,4 @@ def main(suites):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:] or ["tests_pynguin", "tests_hypothesis", "tests_ai1", "tests_ai2"])
+    main(sys.argv[1:] or ["tests_pynguin", "tests_hypothesis", "tests_ai1", "tests_ai2", "tests_ai3_haiku"])
