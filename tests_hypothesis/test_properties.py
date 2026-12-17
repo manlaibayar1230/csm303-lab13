@@ -120,8 +120,10 @@ def test_total_score_contract(att, lab, q1, q2, exam):  # [ERR] + [RANGE] спе
             calc.total_score(att, lab, q1, q2, exam)
 
 
+@BUG
 @settings(max_examples=1000)
 @given(att=wide, lab=wide, q1=wide, q2=wide, exam=wide)
+@example(att=10, lab=50, q1=10, q2=10, exam=30)  # 110 — санамсаргүй ~1% л олддог тул тогтоов (flaky байхаас сэргийлэх)
 def test_total_score_always_0_100(att, lab, q1, q2, exam):  # [RANGE] "ҮРГЭЛЖ 0-100"
     try:
         result = calc.total_score(att, lab, q1, q2, exam)
