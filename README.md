@@ -1,5 +1,10 @@
 # Лаб 13 — Автомат тест үүсгэх гурван аргын уралдаан
 
+F.CSA313 — Программ хангамжийн чанарын баталгаа ба тест (2026)
+
+**Нэр:** Манлайбаяр  
+**Оюутны код:** B222270080
+
 Бай модуль: [`calc.py`](calc.py) — `letter_grade`, `gpa`, `scholarship`, `total_score`.
 Спецификаци (oracle) нь модулийн толгойн docstring-д.
 
@@ -105,7 +110,7 @@ Windows дээр ажиллуулахад `Experienced timeout from test-case ex
 `total_score`-ийн оролтыг спецификацаас **өргөн** `st.integers(-5, 60)` мужаас үүсгэсэн.
 
 ```bash
-pytest tests_hypothesis --cov=calc --cov-branch     # 2 failed, 19 passed
+pytest tests_hypothesis --cov=calc --cov-branch     # 19 passed, 2 xfailed
 ```
 
 | Хэмжүүр | Үр дүн |
@@ -114,6 +119,23 @@ pytest tests_hypothesis --cov=calc --cov-branch     # 2 failed, 19 passed
 | Branch coverage | **100%** (30/30) |
 
 ### Нуугдсан алдаа олдсон — сөрөг жишээ (shrinking-ийн дараа)
+
+Анх ажиллуулахад 2 шинж чанар унасан (доорх гаралт). Дараа нь багцыг ногоон байлгахын тулд олдсон
+сөрөг жишээг `@example(...)`-ээр тогтоож, тестийг `@pytest.mark.xfail(strict=True)` болгосон: seed-ээс үл
+хамааран энэ жишээн дээр ҮРГЭЛЖ унана (xfailed), харин алдааг засвал (`lab > 40`) XPASS болж strict-ээр
+улайна — засварыг сануулна (шалгасан: засварласан `calc.py` дээр `2 failed (XPASS strict), 19 passed`).
+
+```python
+BUG = pytest.mark.xfail(strict=True, reason="НУУЦ АЛДАА: calc.py:62 lab > 50 шалгадаг, спец 0-40")
+
+@BUG
+@settings(max_examples=1000)
+@given(att=wide, lab=wide, q1=wide, q2=wide, exam=wide)
+@example(att=0, lab=41, q1=0, q2=0, exam=0)  # Hypothesis-ийн shrink хийсэн сөрөг жишээ
+def test_total_score_contract(att, lab, q1, q2, exam): ...
+```
+
+Анхны унасан гаралт:
 
 ```
 E           Failed: DID NOT RAISE <class 'ValueError'>
@@ -138,7 +160,7 @@ FAILED tests_hypothesis/test_properties.py::test_total_score_single_field_bound[
 хүлээн авагдаж, нийт оноо **110** хүртэл гарч "ҮРГЭЛЖ 0-100" гэсэн инвариантыг ч зөрчинө
 (`total_score(10, 50, 10, 10, 30) == 110`). Hypothesis санамсаргүй олсон том жишээг
 хамгийн жижиг `lab=41`, бусад нь 0 болтол shrink хийсэн — алдааны яг заагийг зааж байна.
-Засвар: `lab > 50` → `lab > 40`. (Даалгаврын дагуу кодыг засаагүй, унасан тестүүд нь олдворын баримт.)
+Засвар: `lab > 50` → `lab > 40`. (Даалгаврын дагуу кодыг засаагүй; алдааг барьсан тестүүд xfail(strict=True) хэлбэрээр олдворын баримт болж үлдсэн.)
 
 ### Туршилт: муж ба жишээний тоо олдоцод хэрхэн нөлөөлөх вэ
 
@@ -302,8 +324,8 @@ python tools/run_mutmut.py      # багц бүрд: mutmut run → mutmut resul
 [`results/mutmut-tests_ai2.txt`](results/mutmut-tests_ai2.txt),
 [`results/mutmut-tests_ai3_haiku.txt`](results/mutmut-tests_ai3_haiku.txt).
 
-Багц бүр эх код дээр ногоон байх ёстой (xfail зөвшөөрнө). Hypothesis-ийн нуугдсан алдааг барьдаг 2 тестийг
-mutmut-ийн үед л `--deselect` хийж, `--hypothesis-seed=0`-оор тогтвортой болгосон. Windows дээр mutmut 3.10
+Багц бүр эх код дээр ногоон байх ёстой (xfail зөвшөөрнө) — бүх 5 багц ногоон (алдааг барьсан тестүүд
+`xfail(strict=True)`). Hypothesis-ийг `--hypothesis-seed=0`-оор тогтвортой болгосон. Windows дээр mutmut 3.10
 энэ тохиргоотойгоор ажилласан (эхэндээ тохиргоогүй ажиллуулахад алдаа өгсөн тул өөрийн хэрэгсэл бичсэн байсан — доор).
 
 | Багц | Line / Branch | mutmut: алсан / нийт | **Score** | Мессежийн 25 мутантыг хасвал |

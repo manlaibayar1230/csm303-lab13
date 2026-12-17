@@ -1,5 +1,5 @@
 # mutmut tests_hypothesis
-# pytest args: ['tests_hypothesis/', '--hypothesis-seed=0', '--deselect', 'tests_hypothesis/test_properties.py::test_total_score_contract', '--deselect', 'tests_hypothesis/test_properties.py::test_total_score_single_field_bound[lab]']
+# pytest args: ['tests_hypothesis/', '--hypothesis-seed=0']
 # total=107 killed=59 timeout=0 survived=48 no_tests=0 suspicious=0 skipped=0
 # mutation score = (killed+timeout)/total = 55.1%
 

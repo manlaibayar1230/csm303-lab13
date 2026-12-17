@@ -6,7 +6,7 @@
   [MONO] монотон                    [ORACLE] загвар / тест oracle
 """
 import pytest
-from hypothesis import given, settings, strategies as st
+from hypothesis import example, given, settings, strategies as st
 
 import calc
 
@@ -95,6 +95,11 @@ def test_scholarship_rejects_bad_gpa(g, c):  # [ERR]
 
 # ----------------------------------------------------------------- total_score
 # ЧУХАЛ: мужийг спецификациас ӨРГӨН авч үүсгэнэ — заагийн гаднах утга орох ёстой.
+
+# Hypothesis-ийн олсон (shrink хийсэн) сөрөг жишээг @example-ээр тогтоож, xfail(strict=True) болгов:
+# санамсаргүй seed-ээс үл хамааран тест ҮРГЭЛЖ энэ жишээн дээр унана (xfailed), алдааг засвал
+# XPASS болж strict-ээр улайна — засварыг сануулна.
+BUG = pytest.mark.xfail(strict=True, reason="НУУЦ АЛДАА: calc.py:62 lab > 50 шалгадаг, спец 0-40")
 wide = st.integers(min_value=-5, max_value=60)
 
 
@@ -103,8 +108,10 @@ def _in_spec(att, lab, q1, q2, exam):
     return all(0 <= vals[k] <= LIMITS[k] for k in LIMITS)
 
 
+@BUG
 @settings(max_examples=1000)  # 5 хэмжээст өргөн мужид 100 жишээ хангалтгүй (README-г үз)
 @given(att=wide, lab=wide, q1=wide, q2=wide, exam=wide)
+@example(att=0, lab=41, q1=0, q2=0, exam=0)  # Hypothesis-ийн shrink хийсэн сөрөг жишээ
 def test_total_score_contract(att, lab, q1, q2, exam):  # [ERR] + [RANGE] спец-ын гэрээ
     if _in_spec(att, lab, q1, q2, exam):
         assert 0 <= calc.total_score(att, lab, q1, q2, exam) <= 100
@@ -123,8 +130,10 @@ def test_total_score_always_0_100(att, lab, q1, q2, exam):  # [RANGE] "ҮРГЭ�
     assert 0 <= result <= 100
 
 
-@pytest.mark.parametrize("field", list(LIMITS))
+@pytest.mark.parametrize(
+    "field", [pytest.param(f, marks=BUG) if f == "lab" else f for f in LIMITS])
 @given(value=st.integers(min_value=-5, max_value=60))
+@example(value=41)  # Hypothesis-ийн shrink хийсэн сөрөг жишээ (field="lab")
 def test_total_score_single_field_bound(field, value):  # [ERR] талбар бүрийн заагийг тусад нь
     args = dict.fromkeys(LIMITS, 0)
     args[field] = value

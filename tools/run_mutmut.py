@@ -15,14 +15,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 MUTMUT = Path(sys.executable).with_name("mutmut.exe" if os.name == "nt" else "mutmut")
 
-# Багц бүр эх код дээр НОГООН байх ёстой (xfail зөвшөөрнө). Hypothesis-ийн 2 тест нуугдсан
-# алдааг барьж унадаг тул mutmut-ийн үед л --deselect хийнэ (README-д тайлбартай).
+# Багц бүр эх код дээр НОГООН байх ёстой (xfail зөвшөөрнө). Hypothesis-ийн нуугдсан алдааг
+# барьдаг 2 тест @example + xfail(strict=True) тул ногоон; seed-ийг тогтоож тогтвортой болгоно.
 EXTRA = {
-    "tests_hypothesis": [
-        "--hypothesis-seed=0",
-        "--deselect", "tests_hypothesis/test_properties.py::test_total_score_contract",
-        "--deselect", "tests_hypothesis/test_properties.py::test_total_score_single_field_bound[lab]",
-    ],
+    "tests_hypothesis": ["--hypothesis-seed=0"],
 }
 
 SUITES = ["tests_pynguin", "tests_hypothesis", "tests_ai1", "tests_ai2", "tests_ai3_haiku"]
