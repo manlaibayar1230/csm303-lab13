@@ -68,6 +68,8 @@ def main(suites):
         (ROOT / "results" / f"mutmut-{suite}.txt").write_text(header + results, encoding="utf-8")
         print(f"{suite:18s} {killed + timeout}/{total} = {score:.1f}%  (survived {len(surv)})", flush=True)
     write_config("tests_ai1")  # анхдагч тохиргоо
+    # mutants/ доторх тестийн хуулбар root-оос `pytest` ажиллуулахад "import file mismatch" өгдөг тул цэвэрлэнэ
+    shutil.rmtree(ROOT / "mutants", ignore_errors=True)
 
 
 if __name__ == "__main__":
