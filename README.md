@@ -360,7 +360,7 @@ python tools/mini_mutation.py tests_pynguin tests_hypothesis tests_ai1 tests_ai2
 | Багц | Алсан мутант | Score |
 |---|---|---|
 | Pynguin | 34 / 106 | **32.1%** |
-| Hypothesis | 61 / 106 | **57.5%** |
+| Hypothesis | 62 / 106 | **58.5%** |
 | AI 1 — Claude | 106 / 106 | **100%** |
 | AI 2 — ChatGPT (эхний → давталт) | 103 → 106 / 106 | **97.2% → 100%** |
 | AI 3 — Haiku (эхний → давталт) | 105 → 106 / 106 | **99.1% → 100%** |

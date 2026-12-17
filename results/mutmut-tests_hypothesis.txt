@@ -37,7 +37,6 @@
     calc.x_total_score__mutmut_8: survived
     calc.x_total_score__mutmut_9: survived
     calc.x_total_score__mutmut_10: survived
-    calc.x_total_score__mutmut_13: survived
     calc.x_total_score__mutmut_14: survived
     calc.x_total_score__mutmut_15: survived
     calc.x_total_score__mutmut_16: survived
@@ -51,3 +50,4 @@
     calc.x_total_score__mutmut_40: survived
     calc.x_total_score__mutmut_41: survived
     calc.x_total_score__mutmut_42: survived
+    calc.x_total_score__mutmut_46: survived
